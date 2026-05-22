@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState } from 'react';
 
 export type RequestStatus = 'denied_initial' | 'action_required_doctor' | 'pending_insurance' | 'approved';

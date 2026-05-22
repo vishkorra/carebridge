@@ -4,11 +4,202 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 210 40% 98%;
     --foreground: 222.2 84% 4.9%;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#f8fafc] text-slate-800 antialiased font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+/* Premium Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Floating Backdrop Blur Orbs */
+@keyframes float-orb-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.15);
+  }
+}
+
+@keyframes float-orb-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1.1);
+  }
+  50% {
+    transform: translate(-60px, -50px) scale(0.9);
+  }
+}
+
+.animate-float-orb-1 {
+  animation: float-orb-1 25s ease-in-out infinite;
+}
+
+.animate-float-orb-2 {
+  animation: float-orb-2 30s ease-in-out infinite;
+}
+
+/* Premium Light Mesh Grid Background */
+.bg-mesh-grid-light {
+  background-color: #fafbfc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(219, 234, 254, 0.5) 0, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(224, 231, 255, 0.4) 0, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(243, 244, 246, 0.6) 0, transparent 65%);
+  background-attachment: fixed;
+}
+
+.bg-grid-pattern-light {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+}
+
+/* Glassmorphism Panel styles (Light System) */
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 1px 2px 0 rgba(0, 0, 0, 0.015), 
+    0 10px 40px -10px rgba(0, 0, 0, 0.025), 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 
+    0 1px 2px 0 rgba(0, 0, 0, 0.01), 
+    0 8px 32px 0 rgba(31, 38, 135, 0.015), 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-light:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 2px 4px 0 rgba(0, 0, 0, 0.015), 
+    0 16px 48px -8px rgba(31, 38, 135, 0.04), 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Custom premium soft glow borders/shadows for Light Mode */
+.shadow-glow-blue-light {
+  box-shadow: 
+    0 10px 30px -10px rgba(59, 130, 246, 0.15), 
+    0 1px 2px rgba(59, 130, 246, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+.shadow-glow-emerald-light {
+  box-shadow: 
+    0 10px 30px -10px rgba(16, 185, 129, 0.15), 
+    0 1px 2px rgba(16, 185, 129, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+.shadow-glow-indigo-light {
+  box-shadow: 
+    0 10px 30px -10px rgba(99, 102, 241, 0.15), 
+    0 1px 2px rgba(99, 102, 241, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+.shadow-glow-red-light {
+  box-shadow: 
+    0 10px 30px -10px rgba(239, 68, 68, 0.15), 
+    0 1px 2px rgba(239, 68, 68, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+.shadow-glow-amber-light {
+  box-shadow: 
+    0 10px 30px -10px rgba(245, 158, 11, 0.15), 
+    0 1px 2px rgba(245, 158, 11, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Gradient Text Utilities (high-contrast readable on light background) */
+.text-gradient-blue {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-800;
+}
+.text-gradient-emerald {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-600 to-teal-800;
+}
+.text-gradient-indigo {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-800;
+}
+.text-gradient-gold {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-600 via-yellow-600 to-yellow-800;
+}
+.text-gradient-dark {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900;
+}
+
+/* Premium Form Fields */
+.premium-input {
+  @apply rounded-xl border border-slate-200/80 p-3 text-xs font-semibold bg-white text-slate-800 shadow-sm transition-all outline-none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), inset 0 1px 1px rgba(0, 0, 0, 0.015);
+}
+.premium-input:focus {
+  @apply border-slate-300 ring-2 ring-slate-100;
+  box-shadow: 0 0 0 2px rgba(226, 232, 240, 0.5), inset 0 1px 1px rgba(0, 0, 0, 0.01);
+}
+
+/* Custom Dotted Connector Path for timelines */
+.timeline-dotted-line {
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px);
+  background-size: 1px 8px;
 }
