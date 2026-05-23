@@ -4,12 +4,12 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
   }
 
   body {
-    @apply bg-[#f8fafc] text-slate-800 antialiased font-sans;
+    @apply bg-[#0b0c0e] text-[#f3f4f6] antialiased font-sans;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
@@ -23,11 +23,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.15);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 /* Premium Animations */
@@ -35,12 +35,12 @@
   0%, 100% {
     opacity: 0.8;
     transform: scale(1);
-    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+    box-shadow: 0 4px 20px rgba(255, 90, 31, 0.08);
   }
   50% {
     opacity: 1;
     transform: scale(1.015);
-    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
+    box-shadow: 0 8px 30px rgba(255, 90, 31, 0.15);
   }
 }
 
@@ -88,118 +88,193 @@
   animation: float-orb-2 30s ease-in-out infinite;
 }
 
-/* Premium Light Mesh Grid Background */
-.bg-mesh-grid-light {
-  background-color: #fafbfc;
+/* Premium Dark Mesh Grid Background */
+.bg-mesh-grid-dark {
+  background-color: #0b0c0e;
   background-image: 
-    radial-gradient(at 0% 0%, rgba(219, 234, 254, 0.5) 0, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(224, 231, 255, 0.4) 0, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(243, 244, 246, 0.6) 0, transparent 65%);
+    radial-gradient(at 0% 0%, rgba(255, 90, 31, 0.07) 0, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.08) 0, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(24, 24, 27, 0.8) 0, transparent 65%);
   background-attachment: fixed;
 }
 
-.bg-grid-pattern-light {
+.bg-grid-pattern-dark {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
 }
 
-/* Glassmorphism Panel styles (Light System) */
-.glass-panel-light {
-  background: rgba(255, 255, 255, 0.72);
+/* Backward compatibility fallbacks mapping light classes to dark styles */
+.bg-mesh-grid-light { @apply bg-mesh-grid-dark; }
+.bg-grid-pattern-light { @apply bg-grid-pattern-dark; }
+
+/* Glassmorphism Panel styles (Dark System) */
+.glass-panel, .glass-panel-light {
+  background: rgba(18, 20, 24, 0.65);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 
-    0 1px 2px 0 rgba(0, 0, 0, 0.015), 
-    0 10px 40px -10px rgba(0, 0, 0, 0.025), 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+    0 1px 2px 0 rgba(0, 0, 0, 0.4), 
+    0 10px 40px -10px rgba(0, 0, 0, 0.6), 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
 }
 
-.glass-card-light {
-  background: rgba(255, 255, 255, 0.5);
+.glass-card, .glass-card-light {
+  background: rgba(30, 32, 40, 0.45);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow: 
-    0 1px 2px 0 rgba(0, 0, 0, 0.01), 
-    0 8px 32px 0 rgba(31, 38, 135, 0.015), 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+    0 1px 2px 0 rgba(0, 0, 0, 0.25), 
+    0 8px 32px 0 rgba(0, 0, 0, 0.35), 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glass-card-light:hover {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.9);
+.glass-card:hover, .glass-card-light:hover {
+  background: rgba(36, 38, 48, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
   transform: translateY(-2px);
   box-shadow: 
-    0 2px 4px 0 rgba(0, 0, 0, 0.015), 
-    0 16px 48px -8px rgba(31, 38, 135, 0.04), 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    0 4px 12px 0 rgba(0, 0, 0, 0.4), 
+    0 16px 48px -8px rgba(0, 0, 0, 0.55), 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Custom premium soft glow borders/shadows for Light Mode */
+/* Custom premium soft glow borders/shadows for Dark Mode */
 .shadow-glow-blue-light {
   box-shadow: 
-    0 10px 30px -10px rgba(59, 130, 246, 0.15), 
-    0 1px 2px rgba(59, 130, 246, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    0 10px 30px -10px rgba(59, 130, 246, 0.25), 
+    0 1px 2px rgba(59, 130, 246, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 .shadow-glow-emerald-light {
   box-shadow: 
-    0 10px 30px -10px rgba(16, 185, 129, 0.15), 
-    0 1px 2px rgba(16, 185, 129, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    0 10px 30px -10px rgba(16, 185, 129, 0.25), 
+    0 1px 2px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 .shadow-glow-indigo-light {
   box-shadow: 
-    0 10px 30px -10px rgba(99, 102, 241, 0.15), 
-    0 1px 2px rgba(99, 102, 241, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    0 10px 30px -10px rgba(99, 102, 241, 0.25), 
+    0 1px 2px rgba(99, 102, 241, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 .shadow-glow-red-light {
   box-shadow: 
-    0 10px 30px -10px rgba(239, 68, 68, 0.15), 
-    0 1px 2px rgba(239, 68, 68, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    0 10px 30px -10px rgba(239, 68, 68, 0.25), 
+    0 1px 2px rgba(239, 68, 68, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 .shadow-glow-amber-light {
   box-shadow: 
-    0 10px 30px -10px rgba(245, 158, 11, 0.15), 
-    0 1px 2px rgba(245, 158, 11, 0.05),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+    0 10px 30px -10px rgba(245, 158, 11, 0.25), 
+    0 1px 2px rgba(245, 158, 11, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
 }
 
-/* Gradient Text Utilities (high-contrast readable on light background) */
+/* Gradient Text Utilities (high-contrast readable on dark background) */
 .text-gradient-blue {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-800;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-300;
 }
 .text-gradient-emerald {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-600 to-teal-800;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-300;
 }
 .text-gradient-indigo {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-800;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-300;
 }
 .text-gradient-gold {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-600 via-yellow-600 to-yellow-800;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-300;
 }
 .text-gradient-dark {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900;
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-slate-300;
 }
 
-/* Premium Form Fields */
+/* Premium Form Fields for Dark Mode */
 .premium-input {
-  @apply rounded-xl border border-slate-200/80 p-3 text-xs font-semibold bg-white text-slate-800 shadow-sm transition-all outline-none;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), inset 0 1px 1px rgba(0, 0, 0, 0.015);
+  @apply rounded-xl border border-white/10 p-3 text-xs font-semibold bg-[#121418] text-[#f3f4f6] shadow-inner transition-all outline-none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 .premium-input:focus {
-  @apply border-slate-300 ring-2 ring-slate-100;
-  box-shadow: 0 0 0 2px rgba(226, 232, 240, 0.5), inset 0 1px 1px rgba(0, 0, 0, 0.01);
+  @apply border-white/20 ring-2 ring-white/5;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05), inset 0 1px 1px rgba(0, 0, 0, 0.05);
 }
 
 /* Custom Dotted Connector Path for timelines */
 .timeline-dotted-line {
-  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
   background-size: 1px 8px;
+}
+
+/* Document Print Styling (DOC-3) */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Target the active preview modal and its contents */
+  .fixed.inset-0,
+  .fixed.inset-0 * {
+    visibility: visible;
+  }
+
+  .fixed.inset-0 {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 9999 !important;
+  }
+
+  /* Adjust preview glass panel for print */
+  .fixed.inset-0 .glass-panel {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Hide the preview modal header (title, print, download, and close buttons) */
+  .fixed.inset-0 .p-4.border-b {
+    display: none !important;
+  }
+
+  /* Hide print, download, close buttons specifically */
+  .fixed.inset-0 button {
+    display: none !important;
+  }
+
+  /* Expand scrollable container to allow full document height */
+  .fixed.inset-0 .flex-1.overflow-y-auto {
+    overflow: visible !important;
+    background: white !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* Strip preview document card container of screen borders and shadows */
+  .fixed.inset-0 .flex-1.overflow-y-auto > div {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+  }
 }

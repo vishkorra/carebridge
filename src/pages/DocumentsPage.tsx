@@ -14,9 +14,9 @@ import {
     X, 
     ShieldCheck, 
     Activity,
-    Lock
+    Lock,
+    Upload
 } from 'lucide-react';
-import { DocumentVault } from '../components/DocumentVault';
 import { useApp } from '../context/AppContext';
 
 interface StaticDocument {
@@ -30,10 +30,26 @@ interface StaticDocument {
 }
 
 export function DocumentsPage() {
-    const { request } = useApp();
+    const { request, addDocument } = useApp();
     const [activeFolder, setActiveFolder] = useState<'labs' | 'prescriptions' | 'referrals' | 'insurance' | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
     const [previewDoc, setPreviewDoc] = useState<StaticDocument | null>(null);
+    const [isUploading, setIsUploading] = useState(false);
+
+    const handleUpload = () => {
+        setIsUploading(true);
+        setTimeout(() => {
+            const newDoc = {
+                id: Math.random().toString(36).substr(2, 9),
+                name: 'Medical_Necessity_Form_Janumet.pdf',
+                type: 'pdf' as const,
+                uploadedBy: 'patient' as const,
+                date: new Date().toLocaleDateString(),
+            };
+            addDocument(newDoc);
+            setIsUploading(false);
+        }, 1200);
+    };
 
     // Mock static documents in other folders
     const staticDocs: StaticDocument[] = [
@@ -140,23 +156,23 @@ export function DocumentsPage() {
             {/* Header section */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight bg-gradient-to-r from-gray-900 via-gray-800 to-blue-900 bg-clip-text text-transparent">
+                    <h1 className="text-2xl font-extrabold tracking-tight text-gradient-gold">
                         My Health Records
                     </h1>
-                    <p className="text-xs font-semibold text-gray-500">
+                    <p className="text-xs font-semibold text-slate-450">
                         Securely organize, store, and preview your clinical documentation.
                     </p>
                 </div>
                 
                 {/* Search Bar */}
                 <div className="relative w-full md:w-72">
-                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
                     <input
                         type="text"
                         placeholder="Search records..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-4 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 bg-white shadow-sm transition-all"
+                        className="w-full pl-9 pr-4 py-2 premium-input placeholder:text-slate-550 placeholder:font-semibold"
                     />
                 </div>
             </div>
@@ -170,28 +186,28 @@ export function DocumentsPage() {
                             <button
                                 key={folder.id}
                                 onClick={() => setActiveFolder(folder.id)}
-                                className="group text-left glass-card-light rounded-2xl p-5 hover:border-blue-300 hover:shadow-premium transition-all duration-300 relative overflow-hidden active:scale-[0.99]"
+                                className="group text-left glass-card rounded-2xl p-5 hover:border-[#ff5a1f]/20 hover:shadow-glow-blue-light transition-all duration-300 relative overflow-hidden active:scale-[0.99]"
                             >
-                                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gray-50 to-transparent rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
+                                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-white/5 to-transparent rounded-bl-full -z-10 group-hover:scale-110 transition-transform" />
                                 
                                 <div className={`h-10 w-10 rounded-xl flex items-center justify-center border mb-4 bg-gradient-to-br ${folder.color} text-white shadow-md shadow-blue-500/10`}>
                                     <Icon className="h-5 w-5" />
                                 </div>
-
+ 
                                 <div className="space-y-1">
-                                    <h3 className="font-extrabold text-gray-900 text-sm group-hover:text-blue-600 transition-colors">
+                                    <h3 className="font-extrabold text-white text-sm group-hover:text-blue-450 transition-colors">
                                         {folder.name}
                                     </h3>
-                                    <p className="text-[11px] text-gray-400 leading-normal line-clamp-2">
+                                    <p className="text-[11px] text-slate-400 leading-normal line-clamp-2">
                                         {folder.description}
                                     </p>
                                 </div>
 
-                                <div className="mt-5 pt-3 border-t border-gray-50 flex items-center justify-between text-[10px] font-bold text-gray-400">
-                                    <span className="bg-gray-100 px-2 py-0.5 rounded-full text-gray-600">
+                                <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] font-bold text-slate-400">
+                                    <span className="bg-[#0b0c0e] px-2 py-0.5 rounded-full text-slate-300 border border-white/5">
                                         {folder.count} {folder.count === 1 ? 'file' : 'files'}
                                     </span>
-                                    <span className="text-blue-600 group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
+                                    <span className="text-blue-400 group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
                                         Open Folder <ChevronLeft className="h-3 w-3 rotate-180" />
                                     </span>
                                 </div>
@@ -206,13 +222,13 @@ export function DocumentsPage() {
                     <div className="flex items-center gap-3">
                         <button
                             onClick={() => setActiveFolder(null)}
-                            className="p-2 hover:bg-slate-100/80 rounded-xl transition-all border border-slate-200/60 bg-white/70 text-slate-600 flex items-center justify-center shadow-sm active:scale-95"
+                            className="p-2 hover:bg-white/5 rounded-xl transition-all border border-white/10 bg-[#121418] text-slate-300 flex items-center justify-center shadow-sm active:scale-95"
                         >
                             <ArrowLeft className="h-4 w-4" />
                         </button>
                         <div>
-                            <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Directory / Folders</span>
-                            <h2 className="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+                            <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest">Directory / Folders</span>
+                            <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
                                 {folders.find(f => f.id === activeFolder)?.name}
                             </h2>
                         </div>
@@ -222,37 +238,37 @@ export function DocumentsPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         {/* Files list */}
                         <div className="lg:col-span-2 space-y-3">
-                            <div className="glass-panel-light rounded-2xl overflow-hidden shadow-premium">
-                                <div className="p-4 bg-slate-50/40 border-b border-slate-200/60 flex items-center justify-between px-5">
-                                    <span className="text-xs font-bold text-slate-800">Folder Items</span>
-                                    <span className="text-[10px] font-semibold text-slate-500">
+                            <div className="glass-panel rounded-2xl overflow-hidden shadow-premium-dark">
+                                <div className="p-4 bg-[#121418]/40 border-b border-white/5 flex items-center justify-between px-5">
+                                    <span className="text-xs font-bold text-white">Folder Items</span>
+                                    <span className="text-[10px] font-semibold text-slate-400">
                                         Showing {filteredDocs.length} items
                                     </span>
                                 </div>
 
-                                <div className="divide-y divide-slate-100/60">
+                                <div className="divide-y divide-white/5">
                                     {filteredDocs.length === 0 ? (
-                                        <div className="text-center py-12 text-slate-400 text-xs flex flex-col items-center justify-center p-6">
-                                            <Folder className="h-8 w-8 text-slate-200 mb-2" />
-                                            <p className="font-bold text-slate-600">No items found</p>
-                                            <p className="text-[10px] text-slate-400 mt-0.5">Try a different search query or upload a file.</p>
+                                        <div className="text-center py-12 text-slate-500 text-xs flex flex-col items-center justify-center p-6">
+                                            <Folder className="h-8 w-8 text-slate-650 mb-2" />
+                                            <p className="font-bold text-slate-400">No items found</p>
+                                            <p className="text-[10px] text-slate-550 mt-0.5">Try a different search query or upload a file.</p>
                                         </div>
                                     ) : (
                                         filteredDocs.map((doc) => (
                                             <div 
                                                 key={doc.id}
-                                                className="flex items-center justify-between p-4 hover:bg-slate-50/50 transition-colors group cursor-pointer"
+                                                className="flex items-center justify-between p-4 hover:bg-white/2 transition-colors group cursor-pointer"
                                                 onClick={() => setPreviewDoc(doc)}
                                             >
                                                 <div className="flex items-center gap-3">
-                                                    <div className="h-10 w-10 bg-red-50/70 text-red-600 rounded-xl flex items-center justify-center border border-red-100 shadow-sm shrink-0">
+                                                    <div className="h-10 w-10 bg-rose-500/10 text-rose-450 rounded-xl flex items-center justify-center border border-rose-500/20 shadow-sm shrink-0">
                                                         <FileText className="h-5 w-5" />
                                                     </div>
                                                     <div>
-                                                        <h4 className="text-xs font-extrabold text-slate-800 group-hover:text-blue-600 transition-colors font-sans">
+                                                        <h4 className="text-xs font-extrabold text-white group-hover:text-blue-400 transition-colors font-sans">
                                                             {doc.name}
                                                         </h4>
-                                                        <div className="flex items-center gap-2 text-[10px] text-slate-400 font-semibold mt-0.5">
+                                                        <div className="flex items-center gap-2 text-[10px] text-slate-450 font-semibold mt-0.5">
                                                             <span>{doc.size}</span>
                                                             <span>•</span>
                                                             <span>By {doc.uploadedBy}</span>
@@ -267,7 +283,7 @@ export function DocumentsPage() {
                                                         e.stopPropagation();
                                                         setPreviewDoc(doc);
                                                     }}
-                                                    className="opacity-0 group-hover:opacity-100 transition-opacity bg-blue-50/80 text-blue-600 px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 hover:bg-blue-100 border border-blue-100"
+                                                    className="opacity-0 group-hover:opacity-100 transition-opacity bg-[#ff5a1f]/10 text-[#ff5a1f] px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 hover:bg-[#ff5a1f]/15 border border-[#ff5a1f]/20"
                                                 >
                                                     View Document
                                                 </button>
@@ -298,48 +314,61 @@ export function DocumentsPage() {
                                             </div>
                                         </div>
                                     </div>
-                                    <DocumentVault readOnly={false} />
+                                    <div className="glass-panel p-5 rounded-2xl border border-dashed border-white/5 text-center flex flex-col items-center justify-center bg-white/1 shadow-sm">
+                                        <Upload className="h-6 w-6 text-slate-500 mb-2.5" />
+                                        <h4 className="font-bold text-xs text-white">Upload New Justification</h4>
+                                        <p className="text-[10px] text-slate-450 mt-1 max-w-[180px] mx-auto leading-normal mb-4 font-semibold">
+                                            Select files to upload and sync to your prior authorization history.
+                                        </p>
+                                        <button
+                                            onClick={handleUpload}
+                                            disabled={isUploading}
+                                            className="w-full text-xs bg-[#ff5a1f] hover:bg-[#ff6b2b] text-white px-3 py-2 rounded-xl disabled:opacity-50 flex items-center justify-center gap-1.5 font-bold shadow-lg shadow-[#ff5a1f]/10 transition-all active:scale-[0.98] cursor-pointer"
+                                        >
+                                            {isUploading ? 'Uploading...' : 'Upload File'}
+                                        </button>
+                                    </div>
                                 </div>
                             )}                             {activeFolder === 'labs' && (
-                                <div className="glass-panel-light rounded-2xl p-5 space-y-4 border border-white/60">
-                                    <h3 className="font-bold text-xs text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                                        <Activity className="h-4 w-4 text-purple-600" />
+                                <div className="glass-panel rounded-2xl p-5 space-y-4 border border-white/5">
+                                    <h3 className="font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
+                                        <Activity className="h-4 w-4 text-purple-400" />
                                         Lab Summary Metrics
                                     </h3>
-                                    <div className="p-3 bg-purple-50/30 rounded-xl border border-purple-100/50 flex items-center justify-between">
-                                        <span className="text-[11px] font-bold text-purple-800">Completed Panels</span>
-                                        <span className="text-xs font-extrabold text-purple-900 bg-purple-100 px-2 py-0.5 rounded-lg">2 Panels</span>
+                                    <div className="p-3 bg-purple-550/10 rounded-xl border border-purple-500/20 flex items-center justify-between">
+                                        <span className="text-[11px] font-bold text-purple-400">Completed Panels</span>
+                                        <span className="text-xs font-extrabold text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded-lg">2 Panels</span>
                                     </div>
                                     <div className="space-y-2 text-[11px]">
-                                        <p className="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Flagged Values</p>
-                                        <div className="flex justify-between items-center bg-orange-50/30 p-2.5 rounded-lg border border-orange-100/50">
-                                            <span className="font-semibold text-slate-700">LDL Cholesterol</span>
-                                            <span className="font-extrabold text-orange-700">135 mg/dL (High)</span>
+                                        <p className="text-slate-500 font-bold uppercase tracking-wider text-[9px]">Flagged Values</p>
+                                        <div className="flex justify-between items-center bg-[#ff5a1f]/5 p-2.5 rounded-lg border border-[#ff5a1f]/10">
+                                            <span className="font-semibold text-slate-300">LDL Cholesterol</span>
+                                            <span className="font-extrabold text-[#ff5a1f]">135 mg/dL (High)</span>
                                         </div>
-                                        <div className="flex justify-between items-center bg-orange-50/30 p-2.5 rounded-lg border border-orange-100/50">
-                                            <span className="font-semibold text-slate-700">Total Triglycerides</span>
-                                            <span className="font-extrabold text-orange-700">160 mg/dL (High)</span>
+                                        <div className="flex justify-between items-center bg-[#ff5a1f]/5 p-2.5 rounded-lg border border-[#ff5a1f]/10">
+                                            <span className="font-semibold text-slate-300">Total Triglycerides</span>
+                                            <span className="font-extrabold text-[#ff5a1f]">160 mg/dL (High)</span>
                                         </div>
                                     </div>
-                                    <div className="pt-2 border-t border-slate-100 text-[10px] text-slate-400 font-semibold leading-normal">
+                                    <div className="pt-2 border-t border-white/5 text-[10px] text-slate-500 font-semibold leading-normal">
                                         *Refer to physician dashboard for clinical recommendations regarding metabolic lipid controls.
                                     </div>
                                 </div>
                             )}
 
                             {activeFolder === 'insurance' && (
-                                <div className="glass-panel-light rounded-2xl p-5 space-y-4 border border-white/60">
-                                    <h3 className="font-bold text-xs text-slate-800 uppercase tracking-wider">
+                                <div className="glass-panel rounded-2xl p-5 space-y-4 border border-white/5">
+                                    <h3 className="font-bold text-xs text-white uppercase tracking-wider">
                                         Insurance Plan Status
                                     </h3>
                                     <div className="space-y-3">
-                                        <div className="p-3 bg-blue-50/30 rounded-xl border border-blue-100/50">
-                                            <p className="text-[10px] text-slate-400 font-bold uppercase">Active Plan</p>
-                                            <p className="text-xs font-extrabold text-slate-800">BCBS PPO Preferred</p>
+                                        <div className="p-3 bg-blue-500/10 rounded-xl border border-blue-500/20">
+                                            <p className="text-[10px] text-slate-500 font-bold uppercase">Active Plan</p>
+                                            <p className="text-xs font-extrabold text-white">BCBS PPO Preferred</p>
                                         </div>
-                                        <div className="p-3 bg-emerald-50/30 rounded-xl border border-emerald-100/50">
-                                            <p className="text-[10px] text-slate-400 font-bold uppercase">Eligibility Status</p>
-                                            <p className="text-xs font-extrabold text-emerald-800 flex items-center gap-1">
+                                        <div className="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
+                                            <p className="text-[10px] text-slate-500 font-bold uppercase">Eligibility Status</p>
+                                            <p className="text-xs font-extrabold text-emerald-400 flex items-center gap-1">
                                                 Active • Verified today
                                             </p>
                                         </div>
@@ -353,33 +382,33 @@ export function DocumentsPage() {
 
             {/* Custom Interactive Preview Modals */}
             {previewDoc && (
-                <div className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="glass-panel-light rounded-2xl max-w-2xl w-full h-[85vh] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200 border border-white/80">
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+                    <div className="glass-panel rounded-2xl max-w-2xl w-full h-[85vh] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200 border border-white/5">
                         {/* Header */}
-                        <div className="p-4 border-b border-slate-200 bg-white/60 backdrop-blur-md flex justify-between items-center px-6">
+                        <div className="p-4 border-b border-white/5 bg-[#121418]/90 backdrop-blur-md flex justify-between items-center px-6">
                             <div className="flex items-center gap-2.5">
-                                <div className="h-8 w-8 bg-red-50 rounded-lg flex items-center justify-center text-red-600 border border-red-100">
+                                <div className="h-8 w-8 bg-rose-500/10 rounded-lg flex items-center justify-center text-rose-400 border border-rose-500/20">
                                     <FileText className="h-4 w-4" />
                                 </div>
                                 <div>
-                                    <h4 className="font-extrabold text-slate-800 text-sm">{previewDoc.name}</h4>
-                                    <p className="text-[10px] text-slate-400 font-semibold">Reference ID: {previewDoc.id} • {previewDoc.size}</p>
+                                    <h4 className="font-extrabold text-white text-sm">{previewDoc.name}</h4>
+                                    <p className="text-[10px] text-slate-450 font-semibold">Reference ID: {previewDoc.id} • {previewDoc.size}</p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
                                 <button 
                                     onClick={handlePrint}
-                                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors" 
+                                    className="p-1.5 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors" 
                                     title="Print File"
                                 >
                                     <Printer className="h-4 w-4" />
                                 </button>
-                                <button className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors" title="Download PDF">
+                                <button className="p-1.5 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors" title="Download PDF">
                                     <Download className="h-4 w-4" />
                                 </button>
                                 <button 
                                     onClick={() => setPreviewDoc(null)} 
-                                    className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors ml-1"
+                                    className="p-1.5 rounded-lg hover:bg-white/5 text-slate-400 hover:text-white transition-colors ml-1"
                                 >
                                     <X className="h-4.5 w-4.5" />
                                 </button>
@@ -387,7 +416,7 @@ export function DocumentsPage() {
                         </div>
 
                         {/* Scrollable Document Body */}
-                        <div className="flex-1 overflow-y-auto bg-slate-50/50 p-6 flex justify-center">
+                        <div className="flex-1 overflow-y-auto bg-[#0b0c0e]/80 p-6 flex justify-center">
                             
                             {/* Rendering: Lab Report */}
                             {previewDoc.category === 'labs' && (
